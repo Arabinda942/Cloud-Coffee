@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bill Receipt</title>
+    <link rel="stylesheet" href="bill.css">
+</head>
+
+<body>
+
+<div class="bill-container">
+
+    <h2>Coffee House Bill</h2>
+
+    <p><strong>Customer Name:</strong> <span id="custName"></span></p>
+    <p><strong>Date:</strong> <span id="date"></span></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody id="billItems"></tbody>
+    </table>
+
+    <h3>Total Amount: ₹ <span id="grandTotal"></span></h3>
+
+    <button onclick="window.print()">Print Bill</button>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("customer");
+const items = JSON.parse(decodeURIComponent(params.get("items")));
+const total = params.get("total");
+
+document.getElementById("custName").innerText = name;
+document.getElementById("date").innerText = new Date().toLocaleString();
+document.getElementById("grandTotal").innerText = total;
+
+let table = document.getElementById("billItems");
+
+for(let item in items){
+    let qty = items[item].qty;
+    let price = items[item].price;
+
+    if(qty > 0){
+        let row = `<tr>
+            <td>${item}</td>
+            <td>${qty}</td>
+            <td>${price}</td>
+            <td>${qty * price}</td>
+        </tr>`;
+        table.innerHTML += row;
+    }
+}
+</script>
+
+</body>
+</html>
